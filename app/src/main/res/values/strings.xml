@@ -119,4 +119,8 @@
     <string name="scanner_list">Edit detector list</string>
     <string name="skip_scanner_button">Select scene to skip the scan</string>
 
+    <string name="error_sharing_unavailable">Game sharing is currently unavailable. You can still create and play your own treasure hunts.</string>
+    <string name="error_network">Check your internet connection and try again.</string>
+    <string name="error_game_not_on_server">This game is no longer available on the server.</string>
+    <string name="error_try_later">Please try again later.</string>
 </resources>

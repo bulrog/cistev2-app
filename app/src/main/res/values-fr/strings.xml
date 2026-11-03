@@ -120,4 +120,8 @@
     <string name="skip_scanner_button">Selectioner scene pour passer</string>
     <string name="scanner_list">Editer la liste du detecteur</string>
 
+    <string name="error_sharing_unavailable">Le partage de jeux est actuellement indisponible. Vous pouvez toujours créer et jouer vos propres chasses au trésor.</string>
+    <string name="error_network">Vérifiez votre connexion internet et réessayez.</string>
+    <string name="error_game_not_on_server">Ce jeu n\'est plus disponible sur le serveur.</string>
+    <string name="error_try_later">Veuillez réessayer plus tard.</string>
 </resources>

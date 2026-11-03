@@ -2,6 +2,7 @@ package com.bulrog59.ciste2dot0.game.management
 
 import android.app.AlertDialog
 import android.content.Intent
+import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -12,6 +13,8 @@ import com.google.firebase.auth.FirebaseAuth
 import java.util.*
 import kotlin.math.roundToInt
 
+
+private const val TAG = "GameListAdapter"
 
 class GameListAdapter(private val gameMgtActivity: GameMgtActivity) :
     RecyclerView.Adapter<GameListAdapter.ViewHolder>() {
@@ -25,11 +28,7 @@ class GameListAdapter(private val gameMgtActivity: GameMgtActivity) :
     fun getListOfGames() {
         val gamesList = gameDataManager.loadLocalGames()
         gameDao.getGames({
-            Toast.makeText(
-                gameMgtActivity,
-                "${gameMgtActivity.getText(R.string.error_searching_game)}:${it.message}",
-                Toast.LENGTH_LONG
-            ).show()
+            displayError(R.string.error_searching_game, it)
         }) { games ->
             games.forEach { game ->
                 if (!gamesList.map { it.id }.contains(game.id))
@@ -107,10 +106,12 @@ class GameListAdapter(private val gameMgtActivity: GameMgtActivity) :
     }
 
     private fun displayError(errorMessage: Int, ex: Exception) {
+        // technical details stay in logcat, the player only sees an understandable reason
+        Log.w(TAG, gameMgtActivity.getString(errorMessage), ex)
         Toast.makeText(
             gameMgtActivity,
-            "${gameMgtActivity.getText(errorMessage)}:${ex.message}",
-            Toast.LENGTH_SHORT
+            "${gameMgtActivity.getText(errorMessage)}\n${gameMgtActivity.getText(ErrorMessages.reasonFor(ex))}",
+            Toast.LENGTH_LONG
         ).show()
     }
 
